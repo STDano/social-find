@@ -59,7 +59,8 @@ export class TestingPage implements OnInit {
         createdAt: Date.now()
       });
 
-      console.log('Created and processed case ID:', caseId);
+      console.log('Case document created:', caseId);
+      console.log('Check Firestore for the processing status.');
     } catch (error) {
       console.error('Error creating case:', error);
     }

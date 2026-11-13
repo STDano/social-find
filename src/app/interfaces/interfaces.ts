@@ -6,17 +6,34 @@ export interface SocialMediaInterface {
 
 export type CaseProcessingStatus = 'pending' | 'processing' | 'completed' | 'failed';
 
-export interface MissingPersonCase {
-  id: string;
+export interface MissingPersonCaseData {
   handle: string;
   name: string;
   lastLocated: string;
   dateLastSeen: string;
   status: 'open' | 'closed';
   createdAt: number;
+
   processingStatus?: CaseProcessingStatus;
-  mentions?: any[];
-  images?: any[];
+  mentions?: Mention[];
+  images?: Image[];
   aiResult?: string;
   processingError?: string;
+}
+
+export interface MissingPersonCase extends MissingPersonCaseData {
+  id: string;
+}
+
+export interface Mention {
+  did: string;
+  postUri: string;
+  createdAt: string;
+}
+
+export interface Image {
+  imageUrl: string;
+  postUri: string;
+  createdAt: string;
+  alt: string;
 }

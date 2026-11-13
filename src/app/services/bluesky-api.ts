@@ -102,8 +102,8 @@ export class BlueskyApi implements SocialMediaInterface {
           images.push({
             imageUrl: image.fullsize.url,
             postUri: item.post.uri,
-            createdAt: item.post.record.createdAt,
-            alt: image.alt
+            createdAt: item.post.record.createdAt ?? '',
+            alt: image.alt ?? ''
           });
         }
       }

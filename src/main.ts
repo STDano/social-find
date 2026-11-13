@@ -14,21 +14,38 @@ import { AppComponent } from './app/app.component';
 import { environment } from './environments/environment';
 
 import { initializeApp } from 'firebase/app';
+import { 
+  getAuth,
+  signInAnonymously,
+} from 'firebase/auth';
 
 if (environment.production) {
   enableProdMode();
 }
 
-initializeApp(environment.firebaseConfig);
+async function bootstrap() {
+  const app = initializeApp(environment.firebaseConfig);
 
-bootstrapApplication(AppComponent, {
-  providers: [
-    { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
-    provideIonicAngular({}),
-    provideRouter(
-      routes,
-      withPreloading(PreloadAllModules),
-      withComponentInputBinding()
-    ),
-  ],
-});
+  const auth = getAuth(app);
+  try {
+    const userCredential = await signInAnonymously(auth);
+
+    console.log('Signed in anonymously with UID:', userCredential.user.uid);
+
+    await bootstrapApplication(AppComponent, {
+      providers: [
+        { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
+        provideIonicAngular({}),
+        provideRouter(
+          routes,
+          withPreloading(PreloadAllModules),
+          withComponentInputBinding()
+        ),
+      ],
+    });
+  } catch (error) {
+    console.error('Error signing in anonymously:', error);
+  }
+}
+
+bootstrap();
