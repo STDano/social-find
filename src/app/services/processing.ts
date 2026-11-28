@@ -21,6 +21,7 @@ export class Processing {
       await this.processCase(caseId, data.handle);
     } catch (error) {
       console.error('Case processing failed:', error);
+      throw error;
     }
 
     return caseId;
@@ -74,7 +75,12 @@ and other useful leads. Distinguish facts from uncertain inferences.
 Return a valid JSON object with clear fields and do not invent information.
       `;
 
+      console.log('Processing case with Gemini AI...'); //remove later
+
       const aiResult = await this.gemini.processCase(prompt);
+
+      console.log('Gemini processing result:', aiResult); //remove later
+      console.log('Saving processing results to Firebase...'); //remove later
 
       await this.firebase.updateCase(caseId, {
         mentions,
@@ -83,6 +89,9 @@ Return a valid JSON object with clear fields and do not invent information.
         processingStatus: 'completed',
         processingError: ''
       });
+
+      console.log('Case processing completed successfully.'); //remove later
+
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
 

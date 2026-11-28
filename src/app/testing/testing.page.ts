@@ -107,14 +107,11 @@ export class TestingPage implements OnInit {
       };
       console.log('Starting case processing for handle:', testData.handle);
 
-      const caseData = await this.processing.createCase(testData);
+      const caseId = await this.processing.createCase(testData);
 
-      console.log('Retrieved case data:', caseData);
-      console.log('Processing data using Gemini...');
+    console.log('Case document ID:', caseId);
+    console.log('Check Firestore for the processing result.');
 
-      const result = await this.gemini.processCase(caseData);
-
-      console.log('Gemini processing result:', result);
     } catch (error) {
       console.error('Error processing case:', error);
     }

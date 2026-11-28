@@ -5,7 +5,7 @@ import { SocialMediaInterface } from '../interfaces/interfaces';
 export class BlueskyApi implements SocialMediaInterface {
   private apiUrl = 'https://public.api.bsky.app/xrpc/app.bsky.';
 
-  //API calls 👇
+  //API calls 
   async getPosts(handle: string) {
 
     const url = `${this.apiUrl}feed.getAuthorFeed?actor=${encodeURIComponent(handle)}`;
@@ -56,7 +56,7 @@ export class BlueskyApi implements SocialMediaInterface {
     return await response.json();
   } 
 
-  //non-API calls 👇
+  //non-API calls 
 
   //to get mentions
   async extractMentions(posts: any[]) {
@@ -100,7 +100,7 @@ export class BlueskyApi implements SocialMediaInterface {
       if (embed.$type === 'app.bsky.embed.images#view') {
         for (const image of embed.images) {
           images.push({
-            imageUrl: image.fullsize.url,
+            imageUrl: image.fullsize,
             postUri: item.post.uri,
             createdAt: item.post.record.createdAt ?? '',
             alt: image.alt ?? ''
