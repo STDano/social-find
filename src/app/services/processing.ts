@@ -3,6 +3,7 @@ import { MissingPersonCase } from '../interfaces/interfaces';
 import { BlueskyApi } from './bluesky-api';
 import { Firebase } from './firebase';
 import { Gemini } from './gemini';
+import { CreateCaseInput } from '../interfaces/interfaces';
 
 @Service()
 export class Processing {
@@ -10,34 +11,21 @@ export class Processing {
   private firebase = inject(Firebase);
   private gemini = inject(Gemini);
 
-  /**
-   * Creates the initial Firebase record, then starts the analysis workflow.
-   * Returns the case ID even if external processing fails; the case's
-   * processingStatus will be set to 'failed' in that situation.
-   */
-  async createCase(
-    caseData: Omit<MissingPersonCase, 'id' | 'processingStatus' | 'mentions' | 'images' | 'aiResult' | 'processingError'>
-  ): Promise<string> {
+  async createCase(data: CreateCaseInput): Promise<string> {
     const caseId = await this.firebase.createCase({
-      ...caseData,
+      ...data,
       processingStatus: 'pending'
     });
 
     try {
-      await this.processCase(caseId, caseData.handle);
+      await this.processCase(caseId, data.handle);
     } catch (error) {
-      // processCase records the failure in Firebase. Keep the created ID
-      // so the caller can still open or inspect the saved case.
       console.error('Case processing failed:', error);
     }
 
     return caseId;
   }
 
-  /**
-   * Retrieves Bluesky data, asks Gemini to analyze the posts, and stores
-   * the results on the existing case document.
-   */
   async processCase(caseId: string, handle: string): Promise<void> {
     await this.firebase.updateCase(caseId, {
       processingStatus: 'processing',
@@ -55,8 +43,6 @@ export class Processing {
         this.blueskyApi.extractImages(posts)
       ]);
 
-      // Send post text and timestamps to Gemini rather than the entire
-      // Bluesky response, which contains a lot of unrelated metadata.
       const postsForAnalysis = posts.map((item: any) => ({
         uri: item.post?.uri,
         text: item.post?.record?.text ?? '',

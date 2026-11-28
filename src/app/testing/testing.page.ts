@@ -2,9 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton } from '@ionic/angular';
+import { inject } from '@angular/core';
 import { BlueskyApi } from '../services/bluesky-api';
 import { Gemini } from '../services/gemini';
 import { Processing } from '../services/processing';
+import { CreateCaseInput } from '../interfaces/interfaces';
 
 @Component({
   selector: 'app-testing',
@@ -15,11 +17,12 @@ import { Processing } from '../services/processing';
 export class TestingPage implements OnInit {
   constructor(
     private blueskyApi: BlueskyApi,
-    private gemini: Gemini,
-    private processing: Processing
   ) {}
 
   ngOnInit() {}
+
+  private processing = inject(Processing);
+  private gemini = inject(Gemini);
 
   async testProfile() {
     try {
@@ -39,14 +42,14 @@ export class TestingPage implements OnInit {
     }
   }
 
-  async testProcessCase() {
-    try {
-      const result = await this.gemini.processCase('What is the date today?');
-      console.log('Process Date response:', result);
-    } catch (error) {
-      console.error('Error processing date:', error);
-    }
-  }
+  // async testProcessCase() {
+  //   try {
+  //     const result = await this.gemini.processCase('What is the date today?');
+  //     console.log('Process Date response:', result);
+  //   } catch (error) {
+  //     console.error('Error processing date:', error);
+  //   }
+  // }
 
   async testCreateCase() {
     try {
@@ -63,6 +66,57 @@ export class TestingPage implements OnInit {
       console.log('Check Firestore for the processing status.');
     } catch (error) {
       console.error('Error creating case:', error);
+    }
+  }
+
+  //November 25, 2026 Testing
+
+  async testExtractMentions () {
+    try {
+      const posts = await this.blueskyApi.getPosts('sphealposting.bsky.social');
+      const mentions = await this.blueskyApi.extractMentions(posts);
+
+      console.log('Extracted mentions:', mentions);
+      console.log('Total mentions:', mentions.length);
+    } catch (error) {
+      console.error('Error extracting mentions:', error);
+    }
+  }
+
+  async testExtractImages() {
+    try {
+      const posts = await this.blueskyApi.getPosts('sphealposting.bsky.social');
+      const images = await this.blueskyApi.extractImages(posts);
+
+      console.log('Extracted images:', images);
+      console.log('Total images:', images.length);
+    } catch (error) {
+      console.error('Error extracting images:', error);
+    }
+  }
+
+  async testProcessCase() {
+    try {
+      const testData: CreateCaseInput = {
+        handle: 'sphealposting.bsky.social',
+        name: 'Test User',
+        lastLocated: 'Test Location',
+        dateLastSeen: new Date().toISOString(),
+        status: 'open',
+        createdAt: Date.now()
+      };
+      console.log('Starting case processing for handle:', testData.handle);
+
+      const caseData = await this.processing.createCase(testData);
+
+      console.log('Retrieved case data:', caseData);
+      console.log('Processing data using Gemini...');
+
+      const result = await this.gemini.processCase(caseData);
+
+      console.log('Gemini processing result:', result);
+    } catch (error) {
+      console.error('Error processing case:', error);
     }
   }
 }

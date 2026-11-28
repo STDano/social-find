@@ -21,6 +21,8 @@ export interface MissingPersonCaseData {
   processingError?: string;
 }
 
+export type CreateCaseInput = Omit<MissingPersonCaseData, 'processingStatus' | 'mentions' | 'images' | 'aiResult' | 'processingError'>;
+
 export interface MissingPersonCase extends MissingPersonCaseData {
   id: string;
 }
