@@ -9,7 +9,10 @@ export class Gemini {
     async processCase (prompt: string): Promise<string> {
         const response = await this.genAI.models.generateContent({
             model: 'gemini-3.5-flash-lite',
-            contents: prompt
+            contents: prompt,
+            config: {
+                responseMimeType: 'application.json'
+            }
         });
         return response.text ?? '';
     }
