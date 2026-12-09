@@ -98,7 +98,7 @@ export class TestingPage implements OnInit {
   async testProcessCase() {
     try {
       const testData: CreateCaseInput = {
-        handle: 'sphealposting.bsky.social',
+        handle: 'stdano.bsky.social',
         name: 'Test User',
         lastLocated: 'Test Location',
         dateLastSeen: new Date().toISOString(),

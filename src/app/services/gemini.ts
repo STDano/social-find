@@ -11,7 +11,7 @@ export class Gemini {
             model: 'gemini-3.5-flash-lite',
             contents: prompt,
             config: {
-                responseMimeType: 'application.json'
+                responseMimeType: 'application/json'
             }
         });
         return response.text ?? '';
