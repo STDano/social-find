@@ -56,8 +56,8 @@ export class Processing {
       }));
       
       const timestamps = postsForAnalysis
-      .map(post => Date.parse(post.createdAt))
-      .filter(timestamp => Number.isFinite(timestamp));
+      .map((post: { createdAt: string }) => Date.parse(post.createdAt))
+      .filter((timestamp: number) => Number.isFinite(timestamp));
 
       const activityStats = {
         totalPostsAnalyzed: postsForAnalysis.length,
