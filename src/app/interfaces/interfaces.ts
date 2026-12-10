@@ -17,7 +17,7 @@ export interface MissingPersonCaseData {
   processingStatus?: CaseProcessingStatus;
   mentions?: Mention[];
   images?: Image[];
-  aiResult?: string;
+  aiResult?: AIResult;
   processingError?: string;
 }
 
@@ -40,6 +40,8 @@ export interface Image {
   alt: string;
 }
 
+// AI Result Interfaces
+
 export interface AIResult {
   subject: SubjectSummary;
   activitySummary: ActivitySummary;
@@ -47,4 +49,34 @@ export interface AIResult {
   observedInteractions: ObservedInteraction[];
   dataLimitations: string[];
   overallSummary: string;
+}
+
+export interface SubjectSummary {
+  handle: string;
+  displayName: string;
+}
+
+export interface ActivitySummary {
+  totalPostsAnalyzed: number;
+  totalMentions: number;
+  totalImages: number;
+  latestActivity: string | null;
+  summary: string;
+}
+
+export interface InteractionSummary {
+  account: string;
+  interactionCount: number;
+  interactionTypes: string[];
+  latestInteraction: string | null;
+  summary: string;
+  limitations: string[];
+}
+
+export interface ObservedInteraction {
+  account: string;
+  interactionType: string;
+  createdAt: string | null;
+  postUri: string;
+  details: string;
 }
