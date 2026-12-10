@@ -3,9 +3,7 @@ import {
     getFirestore,
     collection,
     addDoc,
-    getDoc,
     getDocs,
-    deleteDoc,
     updateDoc,
     doc,
     CollectionReference,
@@ -25,15 +23,6 @@ export class Firebase {
     async createCase(caseData: Omit<MissingPersonCase, 'id'>): Promise<string> {
         const document = await addDoc(this.casesCollection, caseData);
         return document.id;
-    }
-
-    async deleteCase(caseId: string): Promise<void> {
-        const caseDocument = doc(
-            this.firestore,
-            'cases',
-            caseId
-        );
-        await deleteDoc(caseDocument);
     }
 
     async updateCase(caseId: string, updates: Partial<MissingPersonCase>): Promise<void> {

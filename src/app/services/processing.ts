@@ -34,15 +34,10 @@ export class Processing {
     });
 
     try {
-      const [profile, feed] = await Promise.all([
+      const [profile, posts] = await Promise.all([
         this.blueskyApi.getProfile(handle),
         this.blueskyApi.getPosts(handle)
       ]);
-
-      const posts = feed.filter(
-        (item: any) =>
-          item.post?.author?.did === profile.did
-      );
 
       const [mentions, images] = await Promise.all([
         this.blueskyApi.extractMentions(posts),
@@ -54,19 +49,6 @@ export class Processing {
         text: item.post?.record?.text ?? '',
         createdAt: item.post?.record?.createdAt ?? ''
       }));
-      
-      const timestamps = postsForAnalysis
-      .map(post => Date.parse(post.createdAt))
-      .filter(timestamp => Number.isFinite(timestamp));
-
-      const activityStats = {
-        totalPostsAnalyzed: postsForAnalysis.length,
-        totalMentions: mentions.length,
-        totalImages: images.length,
-        latestActivity: timestamps.length > 0
-        ? new Date(Math.max(...timestamps)).toISOString() :
-        null
-      };
 
       const prompt = `
 You are a social media interaction analyst.
@@ -212,11 +194,6 @@ or additional explanations.
       console.log('Processing case with Gemini AI...'); //remove later
 
       const aiResult = await this.gemini.processCase(prompt);
-
-      aiResult.activitySummary = {
-        ...aiResult.activitySummary,
-        ...activityStats
-      };
 
       console.log('Gemini processing result:', aiResult); //remove later
       console.log('Saving processing results to Firebase...'); //remove later
