@@ -39,3 +39,12 @@ export interface Image {
   createdAt: string;
   alt: string;
 }
+
+export interface AIResult {
+  subject: SubjectSummary;
+  activitySummary: ActivitySummary;
+  interactionSummaries: InteractionSummary[];
+  observedInteractions: ObservedInteraction[];
+  dataLimitations: string[];
+  overallSummary: string;
+}

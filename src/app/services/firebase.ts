@@ -38,4 +38,23 @@ export class Firebase {
             id: document.id
         } as MissingPersonCase));
     }
+
+    async getCaseById(caseId: string): Promise<MissingPersonCase> {
+        const caseDocument = doc(
+            this.firestore,
+            'cases',
+            caseId
+        );
+
+        const snapshot = await getDoc(caseDocument);
+
+        if (!snapshot.exists()) {
+            throw new Error('Case not found.');
+        }
+
+        return {
+            ...snapshot.data(),
+            id: snapshot.id
+        } as MissingPersonCase;
+    }
 }

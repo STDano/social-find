@@ -14,6 +14,17 @@ export class Gemini {
                 responseMimeType: 'application/json'
             }
         });
-        return response.text ?? '';
+
+        const result = response.text;
+
+        if (!result?.trim()) {
+            throw new Error('Gemini returned an empty response.');
+        } try {
+            JSON.parse(result);
+        } catch {
+            throw new Error('Gemini returned invalid JSON.');
+        }
+
+        return result;
     }
 }
