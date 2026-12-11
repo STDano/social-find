@@ -1,0 +1,46 @@
+<nav class="navbar" aria-label="Main navigation">
+
+  <a
+    class="nav-item"
+    routerLink="/home"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    ariaCurrentWhenActive="page">
+  
+    <div class="nav-icon">
+      <ion-icon name="home-outline"></ion-icon>
+    </div>
+
+    <span>Home</span>
+
+  </a>
+
+  <a
+    class="nav-item"
+    routerLink="/new-case"
+    routerLinkActive="active"
+    ariaCurrentWhenActive="page">
+  
+    <div class="nav-icon">
+      <ion-icon name="search-outline"></ion-icon>
+    </div>
+
+    <span>Find Person</span>
+
+  </a>
+
+  <a
+    class="nav-item"
+    routerLink="/cases"
+    routerLinkActive="active"
+    ariaCurrentWhenActive="page">
+  
+    <div class="nav-icon">
+      <ion-icon name="folder-open-outline"></ion-icon>
+    </div>
+
+    <span>My Cases</span>
+
+  </a>
+
+</nav>

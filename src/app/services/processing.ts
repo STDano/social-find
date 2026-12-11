@@ -1,5 +1,4 @@
 import { Service, inject } from '@angular/core';
-import { MissingPersonCase } from '../interfaces/interfaces';
 import { BlueskyApi } from './bluesky-api';
 import { Firebase } from './firebase';
 import { Gemini } from './gemini';
@@ -128,9 +127,9 @@ of the supplied interaction evidence.
 - Preserve the original post URI and timestamp associated with
 each record.
 - Use null for missing timestamps only when the source record
-does not containt a valid timestamp.
+does not contain a valid timestamp.
 - The interaction counts in interactionSummaries must be consistent
-with the supplied evidence.
+with the supplied evidece.
 
 INTERPRETATION GUIDELINES:
 
@@ -144,6 +143,12 @@ or other information absent from the supplied dataset.
 Do not infer a person's private relationship, offline accessibility,
 or knowledge of another person's whereabouts solely from social
 media activity.
+
+Do not infer reciprocal communication from
+outgoing posts or mentions alone.
+
+When responses are unavailable, explicitly state
+that reciprocal commnunucation cannot be verified.
 
 LIMITATIONS:
 
