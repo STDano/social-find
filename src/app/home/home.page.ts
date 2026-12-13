@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router'
 import {
   IonHeader, IonToolbar, IonTitle,
-  IonContent, IonButton, IonFooter,
-  IonIcon } from '@ionic/angular';
+  IonContent, IonFooter, IonIcon
+} from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
   searchOutline, scanOutline, shieldCheckmarkOutline,
@@ -18,7 +18,7 @@ import { NavbarComponent } from '../components/navbar/navbar.component';
   styleUrls: ['home.page.scss'],
   imports: [
     IonHeader, IonToolbar, IonTitle,
-    IonContent, IonButton, IonFooter,
+    IonContent, IonFooter,
     IonIcon, RouterLink, NavbarComponent],
 })
 export class HomePage {
