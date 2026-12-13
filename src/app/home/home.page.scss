@@ -1,27 +1,270 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+ion-toolbar {
+  --background: var(--ion-background-color);
+  --min-height: 70px;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--ion-color-primary);
+
+  font-size: 22px;
+  font-weight: 700;
 }
 
-#container p {
+.brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  border-radius: 12px;
+}
+
+.brand-icon ion-icon {
+  font-size: 24px;
+}
+
+.home-container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+// The Big Button
+
+.primary-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 36px 0;
+  gap: 20px;
+}
+
+.button-ring {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: min(240px, 100%);
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background: rgba(
+    var(--ion-color-primary-rgb), 0.08
+  );
+}
+
+.find-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 83.333%;
+  aspect-ratio: 1;
+
+  border: none;
+  border-radius: 50%;
+
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+
+  box-shadow: 0 0 0 10px rgba(
+    var(--ion-color-primary-rgb), 0.12
+  );
+
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.find-button:active {
+  transform: scale(0.95);
+}
+
+.find-button:focus-visible {
+  outline: 3px solid var(--ion-color-primary);
+  outline-offset: 14px;
+}
+
+.find-button ion-icon {
+  font-size: 52px;
+  margin-bottom: 12px;
+}
+
+.button-title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.button-subtitle {
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.privacy-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  font-size: 12px;
+  color: var(--sf-text-secondary, #71677b);
+}
+
+.privacy-note ion-icon {
   font-size: 16px;
-  line-height: 22px;
+  flex-shrink: 0;
+}
 
-  color: #8c8c8c;
+// Case Statistics
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--ion-card-background, #ffffff);
+  border: 1px solid var(--sf-border-color, #e5dfe9);
+  border-radius: 16px;
+
+  padding: 16px;
+}
+
+.stat-card ion-icon {
+  color: var(--ion-color-primary);
+  font-size: 24px;
+}
+
+.stat-card h2 {
+  color: var(--ion-color-primary);
+  font-size: 28px;
+  font-weight: 700;
+
+  margin: 8px 0 4px;
+}
+
+.stat-card p {
+  color: var(--sf-text-secondary, #71677b);
+  font-size: 13px;
 
   margin: 0;
 }
 
-#container a {
+// Recent Cases
+
+.recent-cases {
+  margin-bottom: 24px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 12px;
+}
+
+.section-heading h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.section-heading a {
+  color: var(--ion-color-primary);
+  font-size: 13px;
+  font-weight: 500;
+
   text-decoration: none;
+}
+
+.case-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background: var(--ion-card-background, #ffffff);
+  border: 1px solid var(--sf-border-color, #e5dfe9);
+  border-radius: 16px;
+
+  padding: 14px;
+  margin-bottom: 10px;
+
+  color: var(--ion-text-color);
+  text-decoration: none;
+}
+
+.case-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: var(--sf-primary-light, #f3e5fa);
+  color: var(--ion-color-primary);
+}
+
+.case-avatar ion-icon {
+  font-size: 24px;
+}
+
+.case-information {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.case-information h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.case-information p {
+  font-size: 12px;
+  color: var(--sf-text-secondary, #71677b);
+  margin: 0 0 4px;
+}
+
+.case-status {
+  font-size: 11px;
+  color: var(--ion-color-primary);
+}
+
+.case-arrow {
+  color: var(--sf-text-secondary, #71677b);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 24px;
+  color: var(--sf-text-secondary, #71677b);
+}
+
+.empty-state ion-icon {
+  font-size: 36px;
+}
+
+.empty-state p {
+  font-size: 13px;
 }

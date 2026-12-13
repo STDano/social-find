@@ -1,13 +1,82 @@
-<ion-header [translucent]="true">
+<ion-header class="ion-no-border">
+
   <ion-toolbar>
+
     <ion-title>
-      Home
+      <div class-="brand">
+        <div class="brand-icon">
+          <ion-icon name="scan-outline"></ion-icon>
+        </div>
+        <span>Social Find</span>
+      </div>
     </ion-title>
+
   </ion-toolbar>
+
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-button>New Case</ion-button>
+<ion-content>
+
+  <main class=="home-container">
+
+    <section class="primary-action">
+      <div class="button-ring">
+        <button class="find-button" routerLink="/new-case">
+          <ion-icon name="search-outline"></ion-icon>
+          <span class="button-title">Find Person</span>
+          <span class="button-subtitle">Create a new case</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="statistics">
+      <div class="stat-card">
+        <ion-icon name="folder-open-outline"></ion-icon>
+        <h2>{{ activeCases }}</h2>
+        <p>Active Cases</p>
+      </div>
+
+      <div class="stat-card">
+        <ion-icon name="documents-outline"></ion-icon>
+        <h2>{{ totalCases }}</h2>
+        <p>Total cases</p>
+      </div>
+    </section>
+
+    <section class="recent-cases">
+
+      <div class="section-heading">
+        <h2>Recent Cases</h2>
+        <a routerLink="/cases">View all</a>
+      </div>
+
+      @for (item of recentCases; track item.id) {
+
+        <a class="case-card" [routerLink]="['/cases', item.id]">
+
+          <div class="case-avatar">
+            <ion-icon name="person-outline"></ion-icon>
+          </div>
+
+          <div class="case-information">
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.handle }}</p>
+
+            <span class="case-status">{{ item.status }}</span>
+          </div>
+
+          <ion-icon class="case-arrow" name="chevron-forward-outline"></ion-icon>
+
+        </a>
+      } @empty {
+        <div class="empty-state">
+          <ion-icon name="folder-open-outline"></ion-icon>
+          <p>You haven't created any cases yet.</p>
+        </div>
+      }
+    </section>
+
+  </main>
 </ion-content>
 
 <ion-footer class="ion-no-border">
