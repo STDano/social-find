@@ -6,11 +6,8 @@ import {
   IonContent,
   IonHeader,
   IonToolbar,
-  IonItem,
-  IonLabel,
   IonInput,
   IonButton,
-  IonDatetime,
   IonCardContent,
   IonTitle,
   IonBackButton,
@@ -19,7 +16,8 @@ import {
   IonIcon,
   IonFooter
 } from '@ionic/angular';
-import { NavbarComponent } from '../../components/navbar/navbar.component';
+import { addIcons } from 'ionicons';
+import { searchOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-new-case',
@@ -31,16 +29,12 @@ import { NavbarComponent } from '../../components/navbar/navbar.component';
     IonContent,
     IonHeader,
     IonToolbar,
-    IonItem,
-    IonLabel,
     IonInput,
     IonButton,
-    IonDatetime,
     IonCardContent,
     IonTitle,
     IonBackButton,
     IonButtons,
-    NavbarComponent,
     IonCard,
     IonIcon,
     IonFooter
@@ -55,6 +49,8 @@ export class NewCasePage {
     private processing: Processing
   )
   {
+    addIcons({ searchOutline });
+
     this.caseForm = this.formBuilder.group({
       handle: ['', Validators.required],
       name: ['', Validators.required],

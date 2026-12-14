@@ -9,7 +9,6 @@ import {
   folderOpenOutline, documentsOutline, personOutline,
   chevronForwardOutline, informationCircleOutline
 } from 'ionicons/icons'
-import { NavbarComponent } from '../components/navbar/navbar.component';
 
 @Component({
   selector: 'app-home',
@@ -18,7 +17,7 @@ import { NavbarComponent } from '../components/navbar/navbar.component';
   imports: [
     IonHeader, IonToolbar,
     IonContent, IonFooter,
-    IonIcon, RouterLink, NavbarComponent],
+    IonIcon, RouterLink],
 })
 export class HomePage {
   constructor () {

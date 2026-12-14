@@ -1,3 +1,143 @@
-button {
-    justify-content: center;
+// Header
+
+ion-toolbar {
+  --background: var(--ion-background-color);
+  --color: var(--ion-color-primary);
+  --border-width: 0;
+  --min-height: 70px;
+}
+
+ion-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+ion-back-button {
+  --color: var(--ion-color-primary);
+}
+
+ion-header {
+    box-shadow: none;
+}
+
+// Page Background
+
+ion-content {
+  --background: var(--ion-background-color);
+}
+
+
+// Page Introduction
+
+.page-intro {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 20px 20px;
+
+  h1 {
+    color: var(--ion-text-color);
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  p {
+    color: var(--sf-text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+
+// Form Container
+
+form {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0 20px 24px;
+}
+
+
+// Form Card
+
+ion-card {
+  background: var(--ion-card-background);
+  border: 1px solid var(--sf-border-color);
+  border-radius: var(--sf-border-radius);
+
+  margin: 0;
+  padding: 0 0 16px;
+
+  box-shadow: none;
+}
+
+ion-card-content {
+  padding: 20px 16px;
+}
+
+
+// Form Fields
+
+.form-field {
+  margin-bottom: 24px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  ion-input {
+    --background: var(--ion-card-background);
+    --color: var(--ion-text-color);
+    --border-color: var(--sf-border-color);
+    --border-radius: 8px;
+
+    --highlight-color-focused: var(--ion-color-primary);
+
+    --placeholder-color: var(--sf-text-secondary);
+    --placeholder-opacity: 0.7;
+
+    --padding-start: 14px;
+    --padding-end: 14px;
+
+    font-size: 14px;
+    min-height: 56px;
+  }
+}
+
+
+// Create Case Button
+
+.create-button {
+  --background: var(--ion-color-primary);
+  --background-hover: var(--ion-color-primary-shade);
+  --background-activated: var(--sf-primary-dark);
+  --color: var(--ion-color-primary-contrast);
+
+  --border-radius: 12px;
+  --box-shadow: none;
+
+  height: 52px;
+  margin: 4px 16px 0;
+
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: none;
+
+  ion-icon {
+    font-size: 20px;
+  }
+}
+
+.create-button:disabled {
+  opacity: 0.5;
+}
+
+
+// Responsive Layout
+
+@media (min-width: 846px) {
+  .page-intro {
+    padding-top: 32px;
+  }
 }
