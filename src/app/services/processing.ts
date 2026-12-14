@@ -10,20 +10,19 @@ export class Processing {
   private firebase = inject(Firebase);
   private gemini = inject(Gemini);
 
+  async registerCase(data: CreateCaseInput): Promise<string> {
+    return await this.firebase.createCase({
+    ...data,
+    processingStatus: 'pending'
+  });
+  }
+
   async createCase(data: CreateCaseInput): Promise<string> {
-    const caseId = await this.firebase.createCase({
-      ...data,
-      processingStatus: 'pending'
-    });
+    const caseId = await this.registerCase(data);
 
-    try {
-      await this.processCase(caseId, data.handle);
-    } catch (error) {
-      console.error('Case processing failed:', error);
-      throw error;
-    }
+  await this.processCase(caseId, data.handle);
 
-    return caseId;
+  return caseId;
   }
 
   async processCase(caseId: string, handle: string): Promise<void> {

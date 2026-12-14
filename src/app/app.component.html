@@ -6,7 +6,9 @@
       <ion-router-outlet></ion-router-outlet>
     </div>
 
-    <app-navbar></app-navbar>
+    @if (showNavbar()) {
+      <app-navbar></app-navbar>
+    }
 
   </div>
 

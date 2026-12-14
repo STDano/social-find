@@ -1,13 +1,119 @@
-<ion-header [translucent]="true">
+
+<ion-header class="ion-no-border">
   <ion-toolbar>
-    <ion-title>case-processing</ion-title>
+    <div class="brand">
+      <ion-icon name="search-outline"></ion-icon>
+      <span>Social Find</span>
+    </div>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">case-processing</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+
+  <main class="processing-container">
+
+    <div class="processing-ring"
+         [class.failed]="hasError">
+
+      <div class="loading-ring"></div>
+
+      <div class="processing-icon">
+        <ion-icon
+          [name]="hasError
+            ? 'alert-circle-outline'
+            : 'search-outline'">
+        </ion-icon>
+      </div>
+
+    </div>
+
+    <section class="processing-heading">
+
+      <h1>
+        {{ hasError ? 'Processing Failed' : 'Processing Case' }}
+      </h1>
+
+      <p>
+        {{ hasError
+          ? 'We encountered a problem while processing this case.'
+          : 'Please wait while we analyze the available public social media activity.' }}
+      </p>
+
+    </section>
+
+    @if (caseData) {
+      <section class="subject-card">
+
+        <span class="subject-label">Subject Account</span>
+
+        <h2>{{ caseData.name }}</h2>
+
+        <p>{{ '@' + caseData.handle }}</p>
+
+      </section>
+    }
+
+    @if (!hasError) {
+
+      <section class="processing-status"
+               aria-live="polite">
+
+        <ion-progress-bar
+          type="indeterminate"
+          color="primary">
+        </ion-progress-bar>
+
+        <p>{{ statusMessage }}</p>
+
+        <span>Please keep this page open.</span>
+
+      </section>
+
+    } @else {
+
+      <section class="error-section">
+
+        <p>{{ errorMessage }}</p>
+
+        <ion-button
+          expand="block"
+          class="retry-button"
+          (click)="startProcessing()"
+          [disabled]="isProcessing">
+
+          <ion-icon
+            slot="start"
+            name="refresh-outline">
+          </ion-icon>
+
+          Retry Processing
+
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          fill="clear"
+          routerLink="/cases">
+
+          Return to Cases
+
+        </ion-button>
+
+      </section>
+
+    }
+
+    <section class="privacy-note">
+
+      <ion-icon name="shield-checkmark-outline"></ion-icon>
+
+      <p>
+        Only publicly available social media data
+        is analyzed.
+      </p>
+
+    </section>
+
+  </main>
+
 </ion-content>

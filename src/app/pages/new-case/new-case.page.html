@@ -87,4 +87,13 @@
     </ion-card>
 
   </form>
+
+  <ion-alert
+  [isOpen]="showError"
+  header="Unable to Create Case"
+  [message]="errorMessage"
+  [buttons]="['OK']"
+  (didDismiss)="showError = false">
+  </ion-alert>
+  
 </ion-content>
