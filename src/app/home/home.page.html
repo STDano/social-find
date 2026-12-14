@@ -48,7 +48,7 @@
 
       @for (item of recentCases; track item.id) {
 
-        <a class="case-card" [routerLink]="['/cases', item.id]">
+        <a class="case-card" routerLink="/case-details" [state]="{ caseId: item.id }">
 
           <div class="case-avatar">
             <ion-icon name="person-outline"></ion-icon>

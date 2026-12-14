@@ -15,11 +15,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/new-case/new-case.page').then( m => m.NewCasePage)
   },
   {
-    path: 'case-processing/:id',
+    path: 'case-processing',
     loadComponent: () => import('./pages/case-processing/case-processing.page').then( m => m.CaseProcessingPage)
   },
   {
-    path: 'cases/:id',
+    path: 'cases-details',
     loadComponent: () => import('./pages/case-details/case-details.page').then( m => m.CaseDetailsPage)
   },
   {

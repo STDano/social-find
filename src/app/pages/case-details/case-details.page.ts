@@ -1,9 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
-import { inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-case-details',
@@ -15,12 +14,21 @@ export class CaseDetailsPage implements OnInit {
 
   constructor() { }
 
-  private route = inject (ActivatedRoute);
+  private router = inject(Router);
 
   caseId = '';
 
+  ionViewWillEnter(): void {
+    this.caseId = history.state?.caseId ?? '';
+
+    if(!this.caseId) {
+      this.router.navigate(['/cases'], {
+        replaceUrl: true
+      });
+    }
+  }
+
   ngOnInit() {
-    this.caseId = this.route.snapshot.paramMap.get('id') ?? '';
   }
 
 }

@@ -15,7 +15,7 @@ export class AppComponent {
 
   private router = inject(Router);
 
-  showNavBar = toSignal(
+  showNavbar = toSignal(
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd),
       map(event =>

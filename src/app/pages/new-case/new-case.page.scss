@@ -133,6 +133,30 @@ ion-card-content {
   opacity: 0.5;
 }
 
+// Date Picker
+
+.date-field {
+  cursor: pointer;
+
+  ion-icon {
+    color: var(--ion-color-primary);
+    font-size: 22px;
+  }
+}
+
+ion-popover {
+  --width: min(340px, 90vw);
+  --border-radius: 16px;
+  --background: var(--ion-card-background);
+}
+
+ion-datetime {
+  width: 100%;
+  max-width: 340px;
+
+  --background: var(--ion-card-background);
+  --ion-color-primary: #9300c5;
+}
 
 // Responsive Layout
 

@@ -24,11 +24,10 @@ import { MissingPersonCase } from '../../interfaces/interfaces';
   imports: [
     IonContent, IonHeader, IonToolbar,
     CommonModule, FormsModule, IonIcon,
-    IonButton, IonProgressBar]
+    IonButton, IonProgressBar, RouterLink]
 })
 export class CaseProcessingPage implements OnInit {
 
-  private route = inject(ActivatedRoute);
   private router = inject(Router);
   private processing = inject(Processing);
   private firebase = inject(Firebase);
@@ -52,7 +51,14 @@ export class CaseProcessingPage implements OnInit {
   }
 
   ionViewDidEnter(): void {
-    this.caseId = this.route.snapshot.paramMap.get('id') ?? '';
+    this.caseId = history.state?.caseId ?? '';
+
+    if (!this.caseId) {
+      this.router.navigate(['/cases'], {
+        replaceUrl: true
+      });
+      return;
+    }
 
     this.startProcessing();
   }
@@ -78,8 +84,8 @@ export class CaseProcessingPage implements OnInit {
 
       if (this.caseData.processingStatus === 'completed') {
         await this.router.navigate(
-          ['/cases', this.caseId],
-          {replaceUrl: true}
+          ['/cases'],
+          {state: { caseId: this.caseId }, replaceUrl: true}
         );
 
         return;
@@ -101,8 +107,8 @@ export class CaseProcessingPage implements OnInit {
       this.statusMessage = 'Processing complete!';
 
       await this.router.navigate(
-        ['/cases', this.caseId],
-        {replaceUrl: true}
+        ['/cases'],
+        {state: { caseId: this.caseId }, replaceUrl: true}
       );
     } catch (error) {
 

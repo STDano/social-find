@@ -31,7 +31,9 @@
             formControlName="handle"
             autocapitalize="off"
             autocomplete="off"
-            [spellcheck]="false">
+            [spellcheck]="false"
+            (keydown)="preventAtSymbol($event)"
+            (ionInput)="sanitizeHandle($event)">
           </ion-input>
         </div>
 
@@ -60,12 +62,35 @@
 
         <div class="form-field">
           <ion-input
+            id="date-picker-trigger"
+            class="date-field"
             label="Date Last Seen *"
             labelPlacement="stacked"
             fill="outline"
-            type="date"
-            formControlName="dateLastSeen">
+            placeholder="Select a date"
+            formControlName="dateLastSeen"
+            [readonly]="true">
+            <ion-icon
+              slot="end"
+              name="calendar-outline">
+            </ion-icon>
           </ion-input>
+          <ion-popover
+            trigger="date-picker-trigger"
+            triggerAction="click"
+            [keepContentsMounted]="true">
+            <ng-template>
+              <ion-datetime
+                presentation="date"
+                [max]="maxDate"
+                [value]="caseForm.get('dateLastSeen')?.value || undefined"
+                [showDefaultButtons]="true"
+                doneText="Select"
+                cancelText="Cancel"
+                (ionChange)="onDateSelected($event)">
+              </ion-datetime>
+            </ng-template>
+          </ion-popover>
         </div>
         
       </ion-card-content>
@@ -89,11 +114,11 @@
   </form>
 
   <ion-alert
-  [isOpen]="showError"
-  header="Unable to Create Case"
-  [message]="errorMessage"
-  [buttons]="['OK']"
-  (didDismiss)="showError = false">
+    [isOpen]="showError"
+    header="Unable to Create Case"
+    [message]="errorMessage"
+    [buttons]="['OK']"
+    (didDismiss)="showError = false">
   </ion-alert>
   
 </ion-content>
