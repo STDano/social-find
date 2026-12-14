@@ -5,14 +5,21 @@ import { Processing } from '../../services/processing';
 import {
   IonContent,
   IonHeader,
-  IonTitle,
   IonToolbar,
   IonItem,
   IonLabel,
   IonInput,
   IonButton,
-  IonDatetime
+  IonDatetime,
+  IonCardContent,
+  IonTitle,
+  IonBackButton,
+  IonButtons,
+  IonCard,
+  IonIcon,
+  IonFooter
 } from '@ionic/angular';
+import { NavbarComponent } from '../../components/navbar/navbar.component';
 
 @Component({
   selector: 'app-new-case',
@@ -23,13 +30,20 @@ import {
     ReactiveFormsModule,
     IonContent,
     IonHeader,
-    IonTitle,
     IonToolbar,
     IonItem,
     IonLabel,
     IonInput,
     IonButton,
-    IonDatetime
+    IonDatetime,
+    IonCardContent,
+    IonTitle,
+    IonBackButton,
+    IonButtons,
+    NavbarComponent,
+    IonCard,
+    IonIcon,
+    IonFooter
   ]
 })
 export class NewCasePage {
@@ -39,7 +53,8 @@ export class NewCasePage {
   constructor(
     private formBuilder: FormBuilder,
     private processing: Processing
-  ) {
+  )
+  {
     this.caseForm = this.formBuilder.group({
       handle: ['', Validators.required],
       name: ['', Validators.required],
@@ -54,26 +69,31 @@ export class NewCasePage {
       return;
     }
 
-    this.isSubmitting = true;
+    console.log(
+    'New Case Form Data:',
+    this.caseForm.getRawValue()
+  );
 
-    try {
-      const formData = this.caseForm.getRawValue();
+    // this.isSubmitting = true;
 
-      const caseId = await this.processing.createCase({
-        handle: formData.handle.trim().replace(/^@/, ''),
-        name: formData.name.trim(),
-        lastLocated: formData.lastLocated.trim(),
-        dateLastSeen: formData.dateLastSeen,
-        status: 'open',
-        createdAt: Date.now()
-      });
+    // try {
+    //   const formData = this.caseForm.getRawValue();
 
-      console.log('Case created and processing finished. Case ID:', caseId);
-      this.caseForm.reset();
-    } catch (error) {
-      console.error('Unable to create case:', error);
-    } finally {
-      this.isSubmitting = false;
-    }
+    //   const caseId = await this.processing.createCase({
+    //     handle: formData.handle.trim().replace(/^@/, ''),
+    //     name: formData.name.trim(),
+    //     lastLocated: formData.lastLocated.trim(),
+    //     dateLastSeen: formData.dateLastSeen,
+    //     status: 'open',
+    //     createdAt: Date.now()
+    //   });
+
+    //   console.log('Case created and processing finished. Case ID:', caseId);
+    //   this.caseForm.reset();
+    // } catch (error) {
+    //   console.error('Unable to create case:', error);
+    // } finally {
+    //   this.isSubmitting = false;
+    // }
   }
 }

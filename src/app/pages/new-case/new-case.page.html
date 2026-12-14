@@ -1,33 +1,94 @@
-<ion-header [translucent]="true">
+<ion-header>
+  
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+
     <ion-title>New Case</ion-title>
   </ion-toolbar>
+
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content>
+  <div class="page-intro">
+    <h1>Create a New Case</h1>
+    <p>Fill up the required information below</p>
+  </div>
+
   <form [formGroup]="caseForm" (ngSubmit)="onSubmit()">
-    <ion-item>
-      <ion-label position="floating">Bluesky Handle</ion-label>
-      <ion-input type="text" formControlName="handle" required></ion-input>
-    </ion-item>
 
-    <ion-item>
-      <ion-label position="floating">Name</ion-label>
-      <ion-input type="text" formControlName="name" required></ion-input>
-    </ion-item>
+    <ion-card>
+      
+      <ion-card-content> 
+        <div class="form-field">
+          <ion-input
+            label="Bluesky Handle *"
+            labelPlacement="stacked"
+            fill="outline"
+            type="text"
+            placeholder="username.bsky.social"
+            formControlName="handle"
+            autocapitalize="off"
+            autocomplete="off"
+            [spellcheck]="false">
+          </ion-input>
+        </div>
 
-    <ion-item>
-      <ion-label position="floating">Last Location Seen</ion-label>
-      <ion-input type="text" formControlName="lastLocated" required></ion-input>
-    </ion-item>
+        <div class="form-field">
+          <ion-input
+            label="Full Name *"
+            labelPlacement="stacked"
+            fill="outline"
+            type="text"
+            placeholder="Enter full name"
+            formControlName="name"
+            required>
+          </ion-input>
+        </div>
 
-    <ion-item>
-      <ion-label position="stacked">Last Date Seen</ion-label>
-      <ion-datetime presentation="date" formControlName="dateLastSeen"></ion-datetime>
-    </ion-item>
+        <div class="form-field">
+          <ion-input
+            label="Last Known Location *"
+            labelPlacement="stacked"
+            fill="outline"
+            type="text"
+            placeholder="Enter last known location"
+            formControlName="lastLocated">
+          </ion-input>
+        </div>
 
-    <ion-button expand="full" type="submit" [disabled]="isSubmitting">
-      {{ isSubmitting ? 'Creating case...' : 'Submit' }}
-    </ion-button>
+        <div class="form-field">
+          <ion-input
+            label="Date Last Seen *"
+            labelPlacement="stacked"
+            fill="outline"
+            type="date"
+            formControlName="dateLastSeen">
+          </ion-input>
+        </div>
+        
+      </ion-card-content>
+
+      <ion-button
+        class="create-button"
+        expand="block"
+        type="submit"
+        [disabled]="caseForm.invalid || isSubmitting">
+
+        <ion-icon
+          slot="start"
+          name="search-outline">
+        </ion-icon>
+
+        {{ isSubmitting ? 'Creating case...' : 'Create Case' }}
+
+      </ion-button>
+    </ion-card>
+
   </form>
 </ion-content>
+
+<ion-footer class="ion-no-border">
+  <app-navbar></app-navbar>
+</ion-footer>
