@@ -1,0 +1,328 @@
+// Header
+
+ion-toolbar {
+  --background: var(--ion-background-color);
+  --color: var(--ion-color-primary);
+  --border-width: 0;
+  --min-height: 70px;
+}
+
+ion-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+ion-header {
+  box-shadow: none;
+}
+
+ion-content {
+  --background: var(--ion-background-color);
+}
+
+
+// Main Layout
+
+.cases-container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 20px 20px 32px;
+}
+
+.page-intro {
+  margin-bottom: 24px;
+
+  h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: var(--ion-text-color);
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--sf-text-secondary);
+    margin: 0;
+  }
+}
+
+
+// Statistics
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--ion-card-background);
+  border: 1px solid var(--sf-border-color);
+  border-radius: var(--sf-border-radius);
+  padding: 16px;
+
+  ion-icon {
+    font-size: 24px;
+    color: var(--ion-color-primary);
+  }
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ion-color-primary);
+    margin: 8px 0 4px;
+  }
+
+  p {
+    font-size: 13px;
+    color: var(--sf-text-secondary);
+    margin: 0;
+  }
+}
+
+
+// Search Bar
+
+ion-searchbar {
+  --background: var(--ion-card-background);
+  --color: var(--ion-text-color);
+  --placeholder-color: var(--sf-text-secondary);
+  --icon-color: var(--sf-text-secondary);
+  --box-shadow: none;
+  --border-radius: 12px;
+
+  border: 1px solid var(--sf-border-color);
+  border-radius: 12px;
+
+  padding: 0;
+  margin-bottom: 16px;
+}
+
+
+// Case Filters
+
+ion-segment {
+  background: rgba(147, 0, 197, 0.06);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 26px;
+}
+
+ion-segment-button {
+  --color: var(--sf-text-secondary);
+  --color-checked: var(--ion-color-primary);
+  --indicator-color: var(--ion-card-background);
+  --indicator-box-shadow: none;
+  --border-radius: 8px;
+
+  min-height: 36px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: none;
+}
+
+
+// Case List
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 14px;
+
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  span {
+    font-size: 11px;
+    color: var(--sf-text-secondary);
+  }
+}
+
+.case-card {
+  display: block;
+  width: 100%;
+
+  background: var(--ion-card-background);
+  border: 1px solid var(--sf-border-color);
+  border-radius: var(--sf-border-radius);
+
+  color: var(--ion-text-color);
+  text-align: left;
+  font-family: inherit;
+
+  padding: 16px;
+  margin-bottom: 12px;
+
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--ion-color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ion-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.case-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.case-avatar {
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  background: rgba(147, 0, 197, 0.09);
+  border-radius: 50%;
+  color: var(--ion-color-primary);
+
+  ion-icon {
+    font-size: 24px;
+  }
+}
+
+.case-information {
+  flex: 1;
+  min-width: 0;
+
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 5px;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    font-size: 12px;
+    color: var(--sf-text-secondary);
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.case-status {
+  display: inline-block;
+  background: rgba(147, 0, 197, 0.08);
+  color: var(--ion-color-primary);
+
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: capitalize;
+
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+
+.case-arrow {
+  font-size: 18px;
+  color: var(--sf-text-secondary);
+  flex-shrink: 0;
+}
+
+
+// Case Footer
+
+.case-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  border-top: 1px solid var(--sf-border-color);
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+.processing-status {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--sf-text-secondary);
+}
+
+.processing-status.completed {
+  color: #238348;
+}
+
+.processing-status.failed {
+  color: var(--ion-color-danger);
+}
+
+.case-date {
+  font-size: 11px;
+  color: var(--sf-text-secondary);
+}
+
+
+// Create New Case
+
+.create-button {
+  --background: var(--ion-color-primary);
+  --background-hover: var(--ion-color-primary-shade);
+  --color: var(--ion-color-primary-contrast);
+  --border-radius: 12px;
+  --box-shadow: none;
+
+  height: 48px;
+  margin: 24px 0 0;
+
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+
+// Empty and Loading States
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+
+  ion-icon {
+    font-size: 40px;
+    color: var(--ion-color-primary);
+  }
+
+  ion-spinner {
+    color: var(--ion-color-primary);
+  }
+
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 12px 0 6px;
+  }
+
+  p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--sf-text-secondary);
+  }
+}
+
+
+// Responsive Layout
+
+@media (min-width: 846px) {
+  .cases-container {
+    padding-top: 32px;
+  }
+}

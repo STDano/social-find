@@ -1,7 +1,6 @@
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonButton, IonIcon, IonSpinner } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
@@ -21,9 +20,8 @@ import {
   styleUrls: ['./case-details.page.scss'],
   imports: [
     IonContent, IonHeader, IonTitle,
-    IonToolbar, CommonModule, FormsModule,
-    RouterLink, IonButtons, IonButton,
-    IonIcon, IonSpinner
+    IonToolbar, CommonModule, IonButtons,
+    IonButton, IonIcon, IonSpinner
   ]
 })
 export class CaseDetailsPage implements OnInit {

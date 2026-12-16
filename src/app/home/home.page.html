@@ -2,10 +2,7 @@
 
   <ion-toolbar>
 
-      <div class="brand">
-          <ion-icon name="search-outline"></ion-icon>
-          <span>Social Find</span>
-        </div>
+    <ion-title>Social Find</ion-title>
 
   </ion-toolbar>
 
@@ -15,62 +12,163 @@
 
   <main class="home-container">
 
+    <!-- Main Action -->
+
     <section class="primary-action">
+
       <div class="button-ring">
-        <button class="find-button" routerLink="/new-case">
+
+        <button
+          class="find-button"
+          routerLink="/new-case"
+          (click)="removeFocus($event)">
+
           <ion-icon name="search-outline"></ion-icon>
-          <span class="button-title">Find Person</span>
-          <span class="button-subtitle">Create a new case</span>
+
+          <span class="button-title">
+
+            Find Person
+
+          </span>
+
+          <span class="button-subtitle">
+
+            Create a new case
+
+          </span>
+
         </button>
+
       </div>
+
     </section>
 
-    <section class="statistics">
-      <div class="stat-card">
-        <ion-icon name="folder-open-outline"></ion-icon>
-        <h2>{{ activeCases }}</h2>
-        <p>Active Cases</p>
+    @if (isLoading) {
+
+      <div class="empty-state">
+
+        <ion-spinner name="crescent"></ion-spinner>
+
+        <p>Retrieving case information...</p>
+
       </div>
 
-      <div class="stat-card">
-        <ion-icon name="documents-outline"></ion-icon>
-        <h2>{{ totalCases }}</h2>
-        <p>Total cases</p>
+    } @else if (errorMessage) {
+
+      <div class="empty-state">
+
+        <ion-icon name="alert-circle-outline"></ion-icon>
+
+        <p>{{ errorMessage }}</p>
+
+        <ion-button
+          fill="outline"
+          (click)="loadCases()">
+
+          Try Again
+
+        </ion-button>
+
       </div>
-    </section>
 
-    <section class="recent-cases">
+    } @else {
 
-      <div class="section-heading">
-        <h2>Recent Cases</h2>
-        <a routerLink="/cases">View all</a>
-      </div>
+      <!-- Case Statistics -->
 
-      @for (item of recentCases; track item.id) {
+      <section class="statistics">
 
-        <a class="case-card" routerLink="/case-details" [state]="{ caseId: item.id }">
+        <div class="stat-card">
 
-          <div class="case-avatar">
-            <ion-icon name="person-outline"></ion-icon>
-          </div>
-
-          <div class="case-information">
-            <h3>{{ item.name }}</h3>
-            <p>{{ item.handle }}</p>
-
-            <span class="case-status">{{ item.status }}</span>
-          </div>
-
-          <ion-icon class="case-arrow" name="chevron-forward-outline"></ion-icon>
-
-        </a>
-      } @empty {
-        <div class="empty-state">
           <ion-icon name="folder-open-outline"></ion-icon>
-          <p>You haven't created any cases yet.</p>
+
+          <h2>{{ activeCases }}</h2>
+
+          <p>Active Cases</p>
+
         </div>
-      }
-    </section>
+
+        <div class="stat-card">
+
+          <ion-icon name="documents-outline"></ion-icon>
+
+          <h2>{{ totalCases }}</h2>
+
+          <p>Total Cases</p>
+
+        </div>
+
+      </section>
+
+      <!-- Recent Cases -->
+
+      <section class="recent-cases">
+
+        <div class="section-heading">
+
+          <h2>Recent Cases</h2>
+
+          <a routerLink="/cases">View all</a>
+
+        </div>
+
+        @for (item of recentCases; track item.id) {
+
+          <button
+            type="button"
+            class="case-card"
+            (click)="openCase(item)">
+
+            <div class="case-avatar">
+
+              <ion-icon name="person-outline"></ion-icon>
+
+            </div>
+
+            <div class="case-information">
+
+              <h3>{{ item.name }}</h3>
+
+              <p>&#64;{{ item.handle }}</p>
+
+              <span
+                class="case-status"
+                [class.completed]="
+                  item.processingStatus === 'completed'
+                "
+                [class.failed]="
+                  item.processingStatus === 'failed'
+                ">
+
+                {{ getProcessingLabel(item) }}
+
+              </span>
+
+            </div>
+
+            <ion-icon
+              class="case-arrow"
+              name="chevron-forward-outline">
+
+            </ion-icon>
+
+          </button>
+
+        } @empty {
+
+          <div class="empty-state">
+
+            <ion-icon name="folder-open-outline"></ion-icon>
+
+            <p>You haven't created any cases yet.</p>
+
+          </div>
+
+        }
+
+      </section>
+
+    }
 
   </main>
+
 </ion-content>

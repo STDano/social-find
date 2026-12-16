@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink} from '@angular/router';
@@ -31,6 +31,7 @@ export class CaseProcessingPage implements OnInit {
   private router = inject(Router);
   private processing = inject(Processing);
   private firebase = inject(Firebase);
+  private cdr = inject(ChangeDetectorRef);
 
   caseId = '';
   caseData: MissingPersonCase | null = null; 
@@ -71,7 +72,7 @@ export class CaseProcessingPage implements OnInit {
     this.isProcessing = true;
     this.hasError = false;
     this.errorMessage = '';
-    this.statusMessage = 'Retreiving case information...';
+    this.statusMessage = 'Retrieving case information...';
 
     try {
       if (!this.caseId) {
@@ -84,7 +85,7 @@ export class CaseProcessingPage implements OnInit {
 
       if (this.caseData.processingStatus === 'completed') {
         await this.router.navigate(
-          ['/cases-details'],
+          ['/case-details'],
           {state: { caseId: this.caseId }, replaceUrl: true}
         );
 
@@ -93,7 +94,7 @@ export class CaseProcessingPage implements OnInit {
 
       if (this.caseData.processingStatus === 'processing') {
         throw new Error(
-          'This case is already marked as processing .'
+          'This case is already marked as processing.'
         );
       }
 
@@ -107,7 +108,7 @@ export class CaseProcessingPage implements OnInit {
       this.statusMessage = 'Processing complete!';
 
       await this.router.navigate(
-        ['/cases-details'],
+        ['/case-details'],
         {state: { caseId: this.caseId }, replaceUrl: true}
       );
     } catch (error) {
@@ -117,9 +118,10 @@ export class CaseProcessingPage implements OnInit {
       this.hasError = true;
 
       this.errorMessage = error instanceof Error ?
-       error.message: 'An unexpectec error has occured.';
+       error.message: 'An unexpected error has occured.';
     } finally {
       this.isProcessing = false;
+      this.cdr.markForCheck();
     }
   }
 

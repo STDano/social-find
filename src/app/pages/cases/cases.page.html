@@ -1,13 +1,249 @@
-<ion-header [translucent]="true">
+<ion-header class="ion-no-border">
+
   <ion-toolbar>
-    <ion-title>cases</ion-title>
+
+    <ion-title>My Cases</ion-title>
+
   </ion-toolbar>
+
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">cases</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+
+  <ion-refresher
+    slot="fixed"
+    (ionRefresh)="handleRefresh($event)">
+
+    <ion-refresher-content>
+    </ion-refresher-content>
+
+  </ion-refresher>
+
+  <main class="cases-container">
+
+    <div class="page-intro">
+
+      <h1>Your Cases</h1>
+
+      <p>View and manage your saved cases.</p>
+
+    </div>
+
+    @if (isLoading) {
+
+      <div class="empty-state">
+
+        <ion-spinner name="crescent"></ion-spinner>
+
+        <p>Retrieving saved cases...</p>
+
+      </div>
+
+    } @else if (errorMessage) {
+
+      <div class="empty-state">
+
+        <ion-icon name="alert-circle-outline"></ion-icon>
+
+        <h2>Unable to Load Cases</h2>
+
+        <p>{{ errorMessage }}</p>
+
+        <ion-button (click)="loadCases()">
+
+          Try Again
+
+        </ion-button>
+
+      </div>
+
+    } @else {
+
+      <!-- Case Statistics -->
+
+      <section class="statistics">
+
+        <div class="stat-card">
+
+          <ion-icon name="folder-open-outline"></ion-icon>
+
+          <h2>{{ activeCases }}</h2>
+
+          <p>Active Cases</p>
+
+        </div>
+
+        <div class="stat-card">
+
+          <ion-icon name="documents-outline"></ion-icon>
+
+          <h2>{{ totalCases }}</h2>
+
+          <p>Total Cases</p>
+
+        </div>
+
+      </section>
+
+      <!-- Search -->
+
+      <ion-searchbar
+        placeholder="Search cases..."
+        [value]="searchQuery"
+        [debounce]="200"
+        (ionInput)="onSearch($event)">
+
+      </ion-searchbar>
+
+      <!-- Case Filters -->
+
+      <ion-segment
+        [value]="selectedFilter"
+        (ionChange)="onFilterChange($event)">
+
+        <ion-segment-button value="all">
+
+          <ion-label>All Cases</ion-label>
+
+        </ion-segment-button>
+
+        <ion-segment-button value="open">
+
+          <ion-label>Open</ion-label>
+
+        </ion-segment-button>
+
+        <ion-segment-button value="closed">
+
+          <ion-label>Closed</ion-label>
+
+        </ion-segment-button>
+
+      </ion-segment>
+
+      <!-- Case List -->
+
+      <section class="case-list">
+
+        <div class="section-heading">
+
+          <h2>Saved Cases</h2>
+
+          <span>Newest first</span>
+
+        </div>
+
+        @for (item of filteredCases; track item.id) {
+
+          <button
+            type="button"
+            class="case-card"
+            (click)="openCase(item)">
+
+            <div class="case-header">
+
+              <div class="case-avatar">
+
+                <ion-icon name="person-outline"></ion-icon>
+
+              </div>
+
+              <div class="case-information">
+
+                <h3>{{ item.name }}</h3>
+
+                <p>&#64;{{ item.handle }}</p>
+
+                <span class="case-status">
+
+                  {{ item.status }}
+
+                </span>
+
+              </div>
+
+              <ion-icon
+                class="case-arrow"
+                name="chevron-forward-outline">
+
+              </ion-icon>
+
+            </div>
+
+            <div class="case-footer">
+
+              <span
+                class="processing-status"
+                [class.completed]="
+                  item.processingStatus === 'completed'
+                "
+                [class.failed]="
+                  item.processingStatus === 'failed'
+                ">
+
+                {{ getProcessingLabel(item) }}
+
+              </span>
+
+              <span class="case-date">
+
+                {{ item.createdAt | date:'MMM d, yyyy' }}
+
+              </span>
+
+            </div>
+
+          </button>
+
+        } @empty {
+
+          <div class="empty-state">
+
+            <ion-icon name="folder-open-outline"></ion-icon>
+
+            @if (totalCases === 0) {
+
+              <h2>No Cases Yet</h2>
+
+              <p>
+                Create your first case to get started.
+              </p>
+
+            } @else {
+
+              <h2>No Matching Cases</h2>
+
+              <p>
+                Try changing your search or filter.
+              </p>
+
+            }
+
+          </div>
+
+        }
+
+      </section>
+
+    }
+
+    <!-- Create Case Button -->
+
+    <ion-button
+      class="create-button"
+      expand="block"
+      routerLink="/new-case">
+
+      <ion-icon
+        slot="start"
+        name="add-outline">
+
+      </ion-icon>
+
+      Create New Case
+
+    </ion-button>
+
+  </main>
+
 </ion-content>
