@@ -1,0 +1,458 @@
+// Header
+
+ion-toolbar {
+  --background: var(--ion-background-color);
+  --color: var(--ion-color-primary);
+  --border-width: 0;
+  --min-height: 70px;
+}
+
+ion-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+ion-header {
+  box-shadow: none;
+}
+
+ion-toolbar ion-button {
+  --color: var(--ion-color-primary);
+}
+
+ion-content {
+  --background: var(--ion-background-color);
+}
+
+
+// Main Layout
+
+.details-container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 20px 32px;
+}
+
+.panel {
+  background: var(--ion-card-background);
+  border: 1px solid var(--sf-border-color);
+  border-radius: var(--sf-border-radius);
+  padding: 16px;
+}
+
+.details-section {
+  margin-top: 28px;
+}
+
+.section-heading {
+  margin-bottom: 14px;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ion-text-color);
+    margin: 0 0 6px;
+  }
+
+  p {
+    font-size: 13px;
+    color: var(--sf-text-secondary);
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+
+// Subject Overview
+
+.subject-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.subject-avatar {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(147, 0, 197, 0.09);
+  border-radius: 50%;
+
+  ion-icon {
+    font-size: 28px;
+    color: var(--ion-color-primary);
+  }
+}
+
+.subject-info {
+  min-width: 0;
+
+  h1 {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+
+  p {
+    font-size: 13px;
+    color: var(--sf-text-secondary);
+    overflow-wrap: anywhere;
+    margin: 0 0 8px;
+  }
+}
+
+.case-status {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ion-color-primary);
+  background: rgba(147, 0, 197, 0.08);
+
+  padding: 4px 8px;
+  border-radius: 6px;
+  text-transform: capitalize;
+}
+
+.case-information {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  border-top: 1px solid var(--sf-border-color);
+  margin-top: 18px;
+  padding-top: 18px;
+}
+
+.information-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  ion-icon {
+    font-size: 19px;
+    flex-shrink: 0;
+    color: var(--ion-color-primary);
+  }
+
+  span {
+    font-size: 11px;
+    color: var(--sf-text-secondary);
+  }
+
+  p {
+    font-size: 13px;
+    font-weight: 500;
+    margin: 4px 0 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+// Potential Contacts
+
+.contact-card {
+  margin-bottom: 12px;
+}
+
+.contact-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rank-number {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: rgba(147, 0, 197, 0.10);
+  color: var(--ion-color-primary);
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.contact-info {
+  min-width: 0;
+
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 5px;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    font-size: 12px;
+    color: var(--sf-text-secondary);
+    margin: 0;
+  }
+}
+
+.contact-summary {
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 14px 0;
+}
+
+.interaction-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.interaction-tag {
+  display: inline-block;
+  background: rgba(147, 0, 197, 0.08);
+  color: var(--ion-color-primary);
+
+  border-radius: 6px;
+  padding: 5px 9px;
+
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.contact-date {
+  font-size: 12px;
+  color: var(--sf-text-secondary);
+  margin: 12px 0 0;
+}
+
+.limitation {
+  font-size: 12px;
+  color: var(--sf-text-secondary);
+  line-height: 1.5;
+}
+
+
+// Interaction Bar Graph
+
+.chart-row {
+  margin-bottom: 18px;
+}
+
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+
+  font-size: 12px;
+  margin-bottom: 8px;
+
+  span {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  strong {
+    flex-shrink: 0;
+    color: var(--ion-color-primary);
+  }
+}
+
+.bar-track {
+  height: 12px;
+  background: rgba(147, 0, 197, 0.08);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--ion-color-primary);
+  transition: width 0.4s ease;
+}
+
+.chart-note {
+  color: var(--sf-text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+
+// Activity Statistics
+
+.activity-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  border-top: 1px solid var(--sf-border-color);
+  padding-top: 18px;
+}
+
+.stat-item {
+  text-align: center;
+
+  strong {
+    display: block;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--ion-color-primary);
+    margin-bottom: 5px;
+  }
+
+  span {
+    font-size: 11px;
+    color: var(--sf-text-secondary);
+  }
+}
+
+
+// Overall Summary
+
+.summary-panel {
+  p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0 0 12px;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+
+// Observed Interactions
+
+.post-card {
+  margin-bottom: 12px;
+}
+
+.post-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.post-account {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+
+  ion-icon {
+    color: var(--ion-color-primary);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.post-date {
+  font-size: 11px;
+  color: var(--sf-text-secondary);
+  margin: 10px 0;
+}
+
+.post-details {
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+
+// Data Limitations
+
+.limitations-panel {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(147, 0, 197, 0.04);
+
+  p {
+    font-size: 12px;
+    color: var(--sf-text-secondary);
+    line-height: 1.6;
+  }
+}
+
+.limitations-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  ion-icon {
+    font-size: 20px;
+    color: var(--ion-color-primary);
+  }
+
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+
+// Loading and Empty States
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+
+  ion-icon {
+    font-size: 36px;
+    color: var(--ion-color-primary);
+  }
+
+  ion-spinner {
+    color: var(--ion-color-primary);
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  p {
+    font-size: 13px;
+    color: var(--sf-text-secondary);
+    line-height: 1.6;
+  }
+}
+
+.muted {
+  font-size: 13px;
+  color: var(--sf-text-secondary);
+}
+
+
+// Responsive Layout
+
+@media (min-width: 846px) {
+  .details-container {
+    padding-top: 32px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill {
+    transition: none;
+  }
+}

@@ -1,13 +1,445 @@
-<ion-header [translucent]="true">
+<ion-header class="ion-no-border">
+
   <ion-toolbar>
-    <ion-title>case-details</ion-title>
+
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" aria-label="Back to cases">
+        <ion-icon
+          slot="icon-only"
+          name="arrow-back-outline">
+        </ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>Case Details</ion-title>
+
   </ion-toolbar>
+
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">case-details</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+
+  <main class="details-container">
+
+    @if (isLoading) {
+
+      <div class="empty-state">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Retrieving case information...</p>
+      </div>
+
+    } @else if (errorMessage) {
+
+      <div class="empty-state">
+
+        <ion-icon name="alert-circle-outline"></ion-icon>
+
+        <h2>Unable to Load Case</h2>
+
+        <p>{{ errorMessage }}</p>
+
+        <ion-button (click)="loadCase()">
+          Try Again
+        </ion-button>
+
+      </div>
+
+    } @else if (caseData; as data) {
+
+      <!-- Case Overview -->
+
+      <section class="case-overview panel">
+
+        <div class="subject-header">
+
+          <div class="subject-avatar">
+            <ion-icon name="person-outline"></ion-icon>
+          </div>
+
+          <div class="subject-info">
+
+            <h1>{{ data.name }}</h1>
+
+            <p>&#64;{{ data.handle }}</p>
+
+            <span class="case-status">
+              {{ data.processingStatus === 'completed'
+                ? 'Analysis completed'
+                : data.processingStatus || 'Pending' }}
+            </span>
+
+          </div>
+
+        </div>
+
+        <div class="case-information">
+
+          <div class="information-item">
+
+            <ion-icon name="location-outline"></ion-icon>
+
+            <div>
+              <span>Last Known Location</span>
+              <p>{{ data.lastLocated }}</p>
+            </div>
+
+          </div>
+
+          <div class="information-item">
+
+            <ion-icon name="calendar-outline"></ion-icon>
+
+            <div>
+              <span>Date Last Seen</span>
+
+              <p>
+                {{ data.dateLastSeen | date:'MMM d, yyyy':'UTC' }}
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      @if (data.aiResult; as result) {
+
+        <!-- Potential Contacts -->
+
+        <section class="details-section">
+
+          <div class="section-heading">
+
+            <h2>Potential Contacts</h2>
+
+            <p>
+              Accounts ranked by documented public
+              interactions.
+            </p>
+
+          </div>
+
+          @for (contact of topContacts; track $index) {
+
+            <article class="contact-card panel">
+
+              <div class="contact-header">
+
+                <div class="rank-number">
+                  {{ $index + 1 }}
+                </div>
+
+                <div class="contact-info">
+
+                  <h3>{{ contact.account }}</h3>
+
+                  <p>
+                    {{ contact.interactionCount }}
+                    documented interactions
+                  </p>
+
+                </div>
+
+              </div>
+
+              <p class="contact-summary">
+                {{ contact.summary }}
+              </p>
+
+              <div class="interaction-tags">
+
+                @for (type of contact.interactionTypes;
+                  track $index) {
+
+                  <span class="interaction-tag">
+                    {{ type }}
+                  </span>
+
+                }
+
+              </div>
+
+              @if (contact.latestInteraction) {
+
+                <p class="contact-date">
+
+                  Latest interaction:
+
+                  {{ contact.latestInteraction
+                    | date:'MMM d, yyyy' }}
+
+                </p>
+
+              }
+
+              @for (limitation of contact.limitations;
+                track $index) {
+
+                <p class="limitation">
+                  {{ limitation }}
+                </p>
+
+              }
+
+            </article>
+
+          } @empty {
+
+            <div class="panel empty-state">
+              <p>No potential contacts were identified.</p>
+            </div>
+
+          }
+
+        </section>
+
+        <!-- Interaction Statistics -->
+
+        <section class="details-section">
+
+          <div class="section-heading">
+
+            <h2>Interaction Statistics</h2>
+
+            <p>Recorded interaction frequency</p>
+
+          </div>
+
+          <div class="statistics-panel panel">
+
+            @for (contact of rankedContacts;
+              track $index) {
+
+              <div class="chart-row">
+
+                <div class="chart-label">
+
+                  <span>{{ contact.account }}</span>
+
+                  <strong>
+                    {{ contact.interactionCount }}
+                  </strong>
+
+                </div>
+
+                <div
+                  class="bar-track"
+                  aria-hidden="true">
+
+                  <div
+                    class="bar-fill"
+                    [style.width.%]="getBarWidth(
+                      contact.interactionCount
+                    )">
+                  </div>
+
+                </div>
+
+              </div>
+
+            } @empty {
+
+              <p class="muted">
+                No interaction statistics available.
+              </p>
+
+            }
+
+            <p class="chart-note">
+              Ranking is based on recorded interaction
+              counts, not relationship confidence.
+            </p>
+
+            <div class="activity-statistics">
+
+              <div class="stat-item">
+
+                <strong>
+                  {{ result.activitySummary.totalPostsAnalyzed }}
+                </strong>
+
+                <span>Posts Analyzed</span>
+
+              </div>
+
+              <div class="stat-item">
+
+                <strong>
+                  {{ result.activitySummary.totalMentions }}
+                </strong>
+
+                <span>Mentions</span>
+
+              </div>
+
+              <div class="stat-item">
+
+                <strong>
+                  {{ result.activitySummary.totalImages }}
+                </strong>
+
+                <span>Images</span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- Activity Summary -->
+
+        <section class="details-section">
+
+          <div class="section-heading">
+            <h2>Activity Summary</h2>
+          </div>
+
+          <div class="panel summary-panel">
+
+            @if (result.activitySummary.latestActivity) {
+
+              <p class="contact-date">
+                Latest activity:
+                {{ result.activitySummary.latestActivity
+                  | date:'MMM d, yyyy, h:mm a' }}
+              </p>
+
+            }
+
+            <p>{{ result.overallSummary
+              || result.activitySummary.summary }}</p>
+
+          </div>
+
+        </section>
+
+        <!-- Observed Interactions -->
+
+        <section class="details-section">
+
+          <div class="section-heading">
+
+            <h2>Observed Interactions</h2>
+
+            <p>
+              Public activity supporting the analysis.
+            </p>
+
+          </div>
+
+          @for (interaction of observedInteractions;
+            track $index) {
+
+            <article class="post-card panel">
+
+              <div class="post-header">
+
+                <div class="post-account">
+
+                  <ion-icon
+                    name="document-text-outline">
+                  </ion-icon>
+
+                  <h3>{{ interaction.account }}</h3>
+
+                </div>
+
+                <span class="interaction-tag">
+
+                  {{ interaction.interactionType }}
+
+                </span>
+
+              </div>
+
+              <p class="post-date">
+
+                @if (interaction.createdAt) {
+
+                  {{ interaction.createdAt
+                    | date:'MMM d, yyyy, h:mm a' }}
+
+                } @else {
+                  Date unavailable
+                }
+
+              </p>
+
+              <p class="post-details">
+                {{ interaction.details }}
+              </p>
+
+            </article>
+
+          } @empty {
+
+            <div class="panel empty-state">
+              <p>No interaction records available.</p>
+            </div>
+
+          }
+
+        </section>
+
+        <!-- Data Limitations -->
+
+        <section class="limitations-panel">
+
+          <div class="limitations-heading">
+
+            <ion-icon
+              name="information-circle-outline">
+            </ion-icon>
+
+            <h3>About These Results</h3>
+
+          </div>
+
+          <p>
+            Public interactions do not establish personal
+            relationships or confirm knowledge of the
+            subject's whereabouts.
+          </p>
+
+          @for (limitation of result.dataLimitations;
+            track $index) {
+
+            <p>{{ limitation }}</p>
+
+          }
+
+        </section>
+
+      } @else {
+
+        <div class="empty-state panel">
+
+          <ion-icon
+            name="information-circle-outline">
+          </ion-icon>
+
+          <h2>No Analysis Available</h2>
+
+          <p>
+            This case does not have completed analysis
+            results yet.
+          </p>
+
+          <ion-button
+            fill="outline"
+            (click)="goBack()">
+            Return to Cases
+          </ion-button>
+
+        </div>
+
+      }
+
+    }
+
+  </main>
+
 </ion-content>

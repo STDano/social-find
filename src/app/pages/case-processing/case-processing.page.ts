@@ -84,7 +84,7 @@ export class CaseProcessingPage implements OnInit {
 
       if (this.caseData.processingStatus === 'completed') {
         await this.router.navigate(
-          ['/cases'],
+          ['/cases-details'],
           {state: { caseId: this.caseId }, replaceUrl: true}
         );
 
@@ -107,7 +107,7 @@ export class CaseProcessingPage implements OnInit {
       this.statusMessage = 'Processing complete!';
 
       await this.router.navigate(
-        ['/cases'],
+        ['/cases-details'],
         {state: { caseId: this.caseId }, replaceUrl: true}
       );
     } catch (error) {

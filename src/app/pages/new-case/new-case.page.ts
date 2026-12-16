@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Processing } from '../../services/processing';
@@ -50,7 +50,8 @@ export class NewCasePage {
     private formBuilder: FormBuilder,
     private processing: Processing,
     private router: Router,
-    private blueskyApi: BlueskyApi
+    private blueskyApi: BlueskyApi,
+    private cdr: ChangeDetectorRef
   )
   {
     addIcons({ searchOutline, calendarOutline });
@@ -99,7 +100,7 @@ export class NewCasePage {
         console.error('Handle verification failed: ', error);
 
         this.errorMessage =
-        'unable to verify the Bluesky account. ' +
+        'Unable to verify the Bluesky account. ' +
         'Please check your connection and try again.';
 
         this.showError = true;
@@ -141,6 +142,7 @@ export class NewCasePage {
     } finally {
       
       this.isSubmitting  = false;
+      this.cdr.markForCheck();
     }
   }
 

@@ -116,7 +116,7 @@ export class BlueskyApi implements SocialMediaInterface {
 
     const response = await fetch(url);
 
-    if (response.status === 400 || response.status) {
+    if (response.status === 400 || response.status === 404) {
       return false;
     }
 

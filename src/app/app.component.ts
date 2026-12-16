@@ -14,19 +14,23 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 export class AppComponent {
 
   private router = inject(Router);
+  private hiddenNavbarRoutes = [
+    '/case-processing',
+    '/case-details'
+  ];
 
   showNavbar = toSignal(
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd),
       map(event =>
-        !event.urlAfterRedirects.startsWith(
-          '/case-processing'
+        !this.hiddenNavbarRoutes.some(route =>
+          event.urlAfterRedirects.startsWith(route)
         )
       )
     ),
     {
-      initialValue: !this.router.url.startsWith(
-        '/case-processing'
+      initialValue: !this.hiddenNavbarRoutes.some(
+        route => this.router.url.startsWith(route)
       )
     }
 
