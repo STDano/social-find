@@ -111,6 +111,22 @@ export class BlueskyApi implements SocialMediaInterface {
     return images;
   }
 
+  async validateHandle(handle: string): Promise<boolean> {
+    const url = `${this.apiUrl}actor.getProfile?actor=${encodeURIComponent(handle)}`;
+
+    const response = await fetch(url);
+
+    if (response.status === 400 || response.status) {
+      return false;
+    }
+
+    if (!response.ok) {
+      throw new Error(`Unable to verify Bluesky account: ${response.status}`);
+    }
+
+    return true;
+  }
+
   //For figuring finding location. Nice to have. Will try to figure out later
   // private extractLocations (posts: any[]) {
 

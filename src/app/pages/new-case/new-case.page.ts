@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Processing } from '../../services/processing';
+import { BlueskyApi } from '../../services/bluesky-api';
 import {
   IonContent, IonHeader, IonToolbar,
   IonInput, IonButton, IonCardContent,
@@ -48,15 +49,28 @@ export class NewCasePage {
   constructor(
     private formBuilder: FormBuilder,
     private processing: Processing,
-    private router: Router
+    private router: Router,
+    private blueskyApi: BlueskyApi
   )
   {
     addIcons({ searchOutline, calendarOutline });
 
     this.caseForm = this.formBuilder.group({
-      handle: ['', Validators.required],
-      name: ['', Validators.required],
-      lastLocated: ['', Validators.required],
+      handle: ['', [
+        Validators.required,
+        Validators.pattern(
+          /^[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)+$/
+        )
+      ]],
+      name: ['', [
+        Validators.required,
+        Validators.pattern(/\S/)
+      ]],
+
+      lastLocated: ['', [
+        Validators.required,
+        Validators.pattern(/\S/)
+      ]],
       dateLastSeen: ['', Validators.required]
     });
   }
@@ -72,8 +86,37 @@ export class NewCasePage {
     try {
       const formData = this.caseForm.getRawValue();
 
+      const handle = formData.handle
+        .trim()
+        .replace(/@/g, '')
+        .toLowerCase();
+
+      let isValidHandle: boolean;
+
+      try {
+        isValidHandle = await this.blueskyApi.validateHandle(handle);
+      } catch (error) {
+        console.error('Handle verification failed: ', error);
+
+        this.errorMessage =
+        'unable to verify the Bluesky account. ' +
+        'Please check your connection and try again.';
+
+        this.showError = true;
+        return;
+      }
+
+      if (!isValidHandle) {
+        this.errorMessage =
+        'The Bluesky account could not be found. ' +
+        'Please check the handle and try again.';
+
+        this.showError = true;
+        return;
+      }
+
       const caseId = await this.processing.registerCase({
-        handle: formData.handle.trim().replace(/@/g, ''),
+        handle: handle,
         name: formData.name.trim(),
         lastLocated: formData.lastLocated.trim(),
         dateLastSeen: formData.dateLastSeen,

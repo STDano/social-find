@@ -19,7 +19,7 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/case-processing/case-processing.page').then( m => m.CaseProcessingPage)
   },
   {
-    path: 'cases-details',
+    path: 'case-details',
     loadComponent: () => import('./pages/case-details/case-details.page').then( m => m.CaseDetailsPage)
   },
   {
